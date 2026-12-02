@@ -11,6 +11,7 @@ from zzz_od.application.bagel.bagel_const import (
     CLEAN_MODE_CUSTOM,
     CLEAN_QUALITIES,
     CLEAN_TYPES,
+    MAP_NAME,
 )
 
 if TYPE_CHECKING:
@@ -166,7 +167,8 @@ def log_start(config: BagelConfig) -> None:
     """仅在配置和资源校验通过后说明本次将执行的动作。"""
     limit = str(config.max_success_rounds) if config.max_success_rounds else '不限'
     log.info(
-        '即将进入雅努斯高危。成功次数上限：%s。整体重试次数上限：%s。',
+        '即将进入%s高危。成功次数上限：%s。整体重试次数上限：%s。',
+        MAP_NAME,
         limit,
         config.max_failure_retries,
     )

@@ -277,5 +277,5 @@ def entry_warning(text: str) -> str | None:
 
 
 def expected_map(text: str) -> bool:
-    """只接受完整高危雅努斯标题，拒绝其他难度与相似名称。"""
+    """只接受当前地图的完整高危标题，拒绝其他难度与相似名称。"""
     return re.sub(r'[\s\[\]【】]', '', text) == MAP_TITLE

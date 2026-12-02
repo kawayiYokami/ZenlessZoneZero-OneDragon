@@ -4,7 +4,9 @@ DEFAULT_GROUP: bool = True
 # 排在驱动盘拆解之后、通知之前。数值越小越靠前。
 PRIORITY: int = 1800
 NEED_NOTIFY: bool = True
-MAP_TITLE: str = '高危雅努斯幻境'
+# 当前运行的地图。切地图只改这一处，进局标题与选图核对都跟着走。
+MAP_NAME: str = '黑水基地'
+MAP_TITLE: str = f'高危{MAP_NAME}'
 RECOMMENDED_VALUE: str = '258000'
 
 # 距节点超过此像素按住前进；以内改为短步。电子保险箱最后一段始终碎步。

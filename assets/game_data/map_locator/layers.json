@@ -198,6 +198,87 @@
         570,
         0
       ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer01_1",
+      "image": "layers/blackwater/Layer01_1.png",
+      "origin": [
+        93,
+        54
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer01_2",
+      "image": "layers/blackwater/Layer01_2.png",
+      "origin": [
+        278,
+        339
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer01_3",
+      "image": "layers/blackwater/Layer01_3.png",
+      "origin": [
+        93,
+        144
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer01_4",
+      "image": "layers/blackwater/Layer01_4.png",
+      "origin": [
+        93,
+        144
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer02_1",
+      "image": "layers/blackwater/Layer02_1.png",
+      "origin": [
+        0,
+        232
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer02_2",
+      "image": "layers/blackwater/Layer02_2.png",
+      "origin": [
+        58,
+        277
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer02_3",
+      "image": "layers/blackwater/Layer02_3.png",
+      "origin": [
+        130,
+        0
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer03_1",
+      "image": "layers/blackwater/Layer03_1.png",
+      "origin": [
+        176,
+        153
+      ]
+    },
+    {
+      "map_id": "黑水基地",
+      "name": "Layer03_2",
+      "image": "layers/blackwater/Layer03_2.png",
+      "origin": [
+        86,
+        131
+      ]
     }
   ]
 }

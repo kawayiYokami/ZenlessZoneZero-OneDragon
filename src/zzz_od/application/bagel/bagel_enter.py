@@ -9,6 +9,7 @@ from one_dragon.utils.log_utils import log
 from zzz_od.application.bagel.bagel_clear_loadout import BagelClearLoadout
 from zzz_od.application.bagel.bagel_const import (
     DEFAULT_CLEAN_FILTER_GROUPS,
+    MAP_NAME,
     RECOMMENDED_VALUE,
 )
 from zzz_od.application.bagel.bagel_exit import BagelExit
@@ -297,33 +298,25 @@ class BagelEnter(BagelOperation):
 
     @node_from(from_name='备战返回选图')
     @node_from(from_name='打开贝果选图')
-    @operation_node(name='选择雅努斯', timeout_seconds=15)
+    @operation_node(name='选择地图', timeout_seconds=15)
     def choose_map(self) -> OperationRoundResult:
-        """每局读取实际选中地图；已正确则免点击，读数不明不操作。"""
+        """每局读取实际选中地图；选图页没有目标地图的点击模板，只核对不代点。"""
         selected = read_area(self.ctx, self.last_screenshot, '贝果-选图', '选中地图')
-        if selected == '雅努斯幻境':
-            return self.round_success('已核对雅努斯')
-        if self.node_clicked or selected != '城郊幻境':
-            return self.round_wait('等待核对选中地图', wait=0.25)
-        result = self.round_by_find_and_click_area(
-            self.last_screenshot, '贝果-选图', '雅努斯',
-            pre_delay=0.15, retry_wait=0.25,
-        )
-        if result.is_success:
-            return self.round_wait('等待雅努斯选择生效', wait=0.25)
-        return result
+        if selected == MAP_NAME:
+            return self.round_success(f'已核对{MAP_NAME}')
+        return self.round_wait(f'请在选图页手动选中{MAP_NAME}', wait=0.5)
 
-    @node_from(from_name='选择雅努斯')
+    @node_from(from_name='选择地图')
     @operation_node(name='选择高危', timeout_seconds=15)
     def choose_difficulty(self) -> OperationRoundResult:
         """选中后用对应推荐价值与地图名复核，不能只检测页签文字存在。"""
         selected = read_area(self.ctx, self.last_screenshot, '贝果-选图', '选中地图')
         value = read_area(self.ctx, self.last_screenshot, '贝果-选图', '推荐价值')
-        if selected == '雅努斯幻境' and value == RECOMMENDED_VALUE:
+        if selected == MAP_NAME and value == RECOMMENDED_VALUE:
             self._resume_check = False
             return self.round_success()
-        if self.node_clicked or selected != '雅努斯幻境' or not value.isdecimal():
-            return self.round_wait('等待核对雅努斯难度', wait=0.25)
+        if self.node_clicked or selected != MAP_NAME or not value.isdecimal():
+            return self.round_wait(f'等待核对{MAP_NAME}难度', wait=0.25)
         result = self.round_by_find_and_click_area(
             self.last_screenshot, '贝果-选图', '高危', pre_delay=0.15, retry_wait=0.25,
         )
@@ -339,10 +332,10 @@ class BagelEnter(BagelOperation):
             return self.round_success()
         selected = read_area(self.ctx, self.last_screenshot, '贝果-选图', '选中地图')
         value = read_area(self.ctx, self.last_screenshot, '贝果-选图', '推荐价值')
-        if (self._resume_check or selected == '城郊幻境'
-                or (selected == '雅努斯幻境' and value.isdecimal() and value != RECOMMENDED_VALUE)):
+        if (self._resume_check or selected != MAP_NAME
+                or (value.isdecimal() and value != RECOMMENDED_VALUE)):
             return self.round_success('重新核对选图')
-        if selected != '雅努斯幻境' or value != RECOMMENDED_VALUE:
+        if selected != MAP_NAME or value != RECOMMENDED_VALUE:
             return self.round_wait('等待重新核对地图和难度', wait=0.25)
         return self.round_by_find_and_click_area(
             self.last_screenshot, '贝果-选图', '前往备战',
@@ -398,7 +391,7 @@ class BagelEnter(BagelOperation):
             return self.round_fail('尚未核对零携带，禁止确认入场')
         if self.investment_confirmed and self.is_bagel_result():
             # 入场加载期间已经死亡也属于本局，让正式任务的出生检查进入失败结算。
-            return self.round_success('已进入雅努斯高危')
+            return self.round_success(f'已进入{MAP_NAME}高危')
         # 开局会自动弹出局内大地图；识别后主动关闭，不空等约 30 秒自动关掉。
         if self.round_by_find_area(self.last_screenshot, '贝果-局内', '大地图图例').is_success:
             result = self.round_by_click_area('贝果-局内', '大地图返回')
@@ -408,7 +401,7 @@ class BagelEnter(BagelOperation):
         if self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击').is_success:
             if not self.investment_confirmed:
                 return self.round_fail('未核对高危零投资，停止并保留现场')
-            return self.round_success('已进入雅努斯高危')
+            return self.round_success(f'已进入{MAP_NAME}高危')
         if self.round_by_find_area(self.last_screenshot, '贝果-入场确认', '投资标题').is_success:
             self._pending_warning = None
             if self.investment_confirmed:
