@@ -1,0 +1,27 @@
+............................................ss...............ss.ss...... [ 65%]
+......................................                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\config\__init__.py:1464
+  .venv\Lib\site-packages\_pytest\config\__init__.py:1464: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+.venv\Lib\site-packages\_pytest\config\__init__.py:1464
+  .venv\Lib\site-packages\_pytest\config\__init__.py:1464: PytestConfigWarning: Unknown config option: timeout_method
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+zzz-od-test/test/one_dragon/base/debug/test_fault_records.py::test_application_recovers_after_error[False]
+  src\one_dragon\utils\i18_utils.py:14: DeprecationWarning: 'locale.getdefaultlocale' is deprecated and slated for removal in Python 3.15. Use setlocale(), getencoding() and getlocale() instead.
+    system_locale = locale.getdefaultlocale()[0]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+OCR 结果缓存：未命中 0，内存命中 0，磁盘命中 0
+=========================== short test summary info ===========================
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\application_factory_manager\test_scan_directory.py:110: 当前环境不允许创建目录符号链接
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\application_factory_manager\test_scan_directory.py:135: 当前环境不允许创建文件符号链接
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\plugin_import_service\test_import_directory.py:256: 当前环境不允许创建符号链接
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\plugin_import_service\test_import_directory.py:280: 当前环境不允许创建文件符号链接
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\plugin_import_service\test_import_directory.py:336: 当前环境不允许创建目录符号链接
+SKIPPED [1] zzz-od-test\test\one_dragon\base\operation\application\plugin_import_service\test_import_directory.py:363: 当前环境不允许创建目录符号链接
+104 passed, 6 skipped, 3 warnings in 8.48s
